@@ -132,6 +132,17 @@ zlt-router-usage/
 └── screenshots/
 ```
 
+## Router-side Usage page
+
+The companion toolkit also installs a read-only **Router Usage** tab directly in
+**Device Settings → Advanced Settings** on the router. It reads the router's own
+statistical flow files and shows Today / This week / This month / This year plus
+a daily chart — so it keeps working even when this Mac app is closed or the Mac
+is off.
+
+See [zlt-x25-pro-toolkit](https://github.com/GideonBature/zlt-x25-pro-toolkit)
+(`README.md` → Router Usage tab, and `ui/` for the CGI/page sources).
+
 ## Notes / future ideas
 
 - The router's firmware also has rolling daily statistics in

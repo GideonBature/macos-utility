@@ -8,6 +8,14 @@ Two small, native macOS menu-bar utilities. Both are native Swift apps for
 | [Network Speed](network-speed/) | live download/upload throughput + local Daily/Weekly/Monthly/Yearly usage history | **any Mac** — interface-agnostic `sysctl` counters |
 | [ZLT Router Usage](zlt-router-usage/) | router-wide monthly data usage for a ZLT X25 PRO | **ZLT X25 PRO** API (configurable adapter for similar ZLT models) |
 
+## Router-side Usage page (ZLT X25 PRO)
+
+The [ZLT toolkit](https://github.com/GideonBature/zlt-x25-pro-toolkit) also
+installs a read-only **Router Usage** tab inside Device Settings → Advanced
+Settings on the router. It shows the same router-wide Today / This week /
+This month / This year numbers from the router's own flow records, so it keeps
+counting while this Mac app is closed or the Mac is off.
+
 ## Download & install
 
 Each app ships as a ZIP in its own folder:
