@@ -1,74 +1,63 @@
-# macOS Utility
+# macOS Utility — Network Speed
 
-Two small, native macOS menu-bar utilities. Both are native Swift apps for
-**macOS 13 or newer**, ad-hoc signed, and work without a Dock icon.
+A native macOS menu-bar network meter for **macOS 13 or newer**, ad-hoc signed,
+with no Dock icon. It shows live download/upload throughput and keeps a local
+**Usage History**.
 
-| Utility | What it does | Scope |
-|---|---|---|
-| [Network Speed](network-speed/) | live download/upload throughput + local Daily/Weekly/Monthly/Yearly usage history | **any Mac** — interface-agnostic `sysctl` counters |
-| [ZLT Router Usage](zlt-router-usage/) | router-wide monthly data usage for a ZLT X25 PRO | **ZLT X25 PRO** API (configurable adapter for similar ZLT models) |
+![Network Speed](network-speed/network-speed-preview.webp)
 
-## Router-side Usage page (ZLT X25 PRO)
+## What it does
 
-The [ZLT toolkit](https://github.com/GideonBature/zlt-x25-pro-toolkit) also
-installs a read-only **Router Usage** tab inside Device Settings → Advanced
-Settings on the router. It shows the same router-wide Today / This week /
-This month / This year numbers from the router's own flow records, so it keeps
-counting while this Mac app is closed or the Mac is off.
+- Live combined download/upload speed in the menu bar, or separate readings
+- Optional bits-per-second display and configurable update interval
+- **Usage History** window: Today / This week / This month / This year cards
+  and a 7 / 30 / 90 / 180 / 365-day daily traffic chart
+- Menu rows for Today and This month
+- Counts all non-loopback physical interfaces on this Mac using `sysctl`
+  network counters — any Mac, any network, no router dependency
+- Runs locally: no network connections, accounts, analytics, or telemetry
+
+Detailed notes, limitations and build steps are in
+[`network-speed/README.md`](network-speed/README.md).
 
 ## Download & install
 
-Each app ships as a ZIP in its own folder:
+Get [`network-speed/dist/NetworkSpeed-1.0.zip`](network-speed/dist/NetworkSpeed-1.0.zip)
+(also attached to the GitHub Release), unzip it and drag **Network Speed.app**
+to Applications.
 
-```sh
-# from this repository's root
-unzip network-speed/dist/NetworkSpeed-1.0.zip -d ~/Downloads
-unzip zlt-router-usage/dist/ZLTRouterUsage-1.0.zip -d ~/Downloads
-# move the .app files to /Applications
-```
-
-`find . -name '*.zip'` will show the paths. Both apps are also attached to the
-repository's GitHub Release.
-
-These builds are **ad-hoc signed** (not notarized by Apple). On first launch
+This build is **ad-hoc signed** (not notarized by Apple). On first launch
 macOS may say the app can't be opened: right-click the app → **Open** → **Open**.
-Only download them from this repository.
+Only download it from this repository.
 
-- **Network Speed** runs locally and makes no network connections of its own.
-- **ZLT Router Usage** must be configured with your own router URL and web login;
-  it never ships with nor needs your credentials.
+- Usage history is stored locally at
+  `~/Library/Application Support/NetworkSpeed/usage-history.json`.
+- A history day starts on the first sample; hourly history is not part of
+  Network Speed. See the [app README](network-speed/README.md) for the details.
 
 ## Repository layout
 
 ```
 macos-utility/
-├── network-speed/
-│   ├── README.md
-│   ├── Sources/main.swift
-│   ├── Resources/              # icon + Info.plist
-│   ├── scripts/make_icon.py
-│   ├── build.sh
-│   ├── dist/NetworkSpeed-1.0.zip
-│   └── network-speed-*.webp    # screenshots
-└── zlt-router-usage/
+└── network-speed/
     ├── README.md
-    ├── Sources/                 # SwiftUI app, router client, store/views
-    ├── Tools/once.swift         # CLI smoke test
-    ├── Resources/               # AppIcon.icns/.png + icon generator
-    ├── screenshots/
-    ├── Info.plist
-    ├── build_app.sh
-    └── dist/ZLTRouterUsage-1.0.zip
+    ├── Sources/main.swift
+    ├── NetworkUsageHistory.swift
+    ├── NetworkUsageHistoryView.swift
+    ├── Resources/              # icon + Info.plist
+    ├── scripts/make_icon.py
+    ├── build.sh
+    ├── dist/NetworkSpeed-1.0.zip
+    └── network-speed-*.webp    # screenshots
 ```
 
 ## Build from source
 
 Requires macOS 13+ and Swift (Xcode's toolchain is needed for the SwiftUI
-macro plugin; the build scripts prefer `/Applications/Xcode.app`).
+macro plugin; the build script prefers `/Applications/Xcode.app`).
 
 ```sh
-cd network-speed && ./build.sh && cd ..
-cd zlt-router-usage && ./build_app.sh && cd ..
+cd network-speed && ./build.sh
 ```
 
 ## License
