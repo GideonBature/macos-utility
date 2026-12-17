@@ -8,11 +8,11 @@ mkdir -p build
 swiftc -parse-as-library -swift-version 5 -O -target arm64-apple-macos13.0 \
   -framework SwiftUI -framework AppKit -framework Charts \
   Sources/Models.swift Sources/RouterClient.swift Sources/UsageStore.swift \
-  Sources/Views.swift Sources/X25ProUsageApp.swift -o build/X25ProUsage
-APP=build/X25ProUsage.app
+  Sources/Views.swift Sources/ZLTRouterUsageApp.swift -o build/ZLTRouterUsage
+APP=build/ZLTRouterUsage.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp build/X25ProUsage "$APP/Contents/MacOS/X25ProUsage"
+cp build/ZLTRouterUsage "$APP/Contents/MacOS/ZLTRouterUsage"
 cp Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 printf 'APPL????' > "$APP/Contents/PkgInfo"

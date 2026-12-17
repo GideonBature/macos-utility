@@ -1,2 +1,2 @@
 ad05a1bd4cb40d8d79ba07254e1e89dfe303c4f0d081a9d8477a742fb966b7e1  network-speed/dist/NetworkSpeed-1.0.zip
-376885a58d2a4ee4bab4bef39c6219a930ab8ebe7e56a65548338e2fab07855f  x25pro-usage/dist/X25ProUsage-1.0.zip
+b014684af2cfede6a09a8ec8a0eed7606dcc4c5a6169f606184728607fb1b304  zlt-router-usage/dist/ZLTRouterUsage-1.0.zip

@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 @main
-struct X25ProUsageApp: App {
+struct ZLTRouterUsageApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = UsageStore.shared
 
@@ -14,12 +14,12 @@ struct X25ProUsageApp: App {
         }
         .menuBarExtraStyle(.window)
 
-        Window("X25 PRO Usage", id: "dashboard") {
+        Window("ZLT Router Usage", id: "dashboard") {
             DashboardView().environmentObject(store)
         }
         .defaultSize(width: 800, height: 660)
 
-        Window("X25 PRO Usage Settings", id: "settings") {
+        Window("ZLT Router Usage Settings", id: "settings") {
             SettingsView().environmentObject(store)
         }
         .defaultSize(width: 520, height: 420)

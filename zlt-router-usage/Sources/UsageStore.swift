@@ -47,7 +47,12 @@ final class UsageStore: ObservableObject {
     private init() {
         let fm = FileManager.default
         let appSupport = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let folder = appSupport.appendingPathComponent("X25ProUsage", isDirectory: true)
+        let folder = appSupport.appendingPathComponent("ZLTRouterUsage", isDirectory: true)
+        // One-time migration from the app's former name (X25 PRO Usage).
+        let legacyFolder = appSupport.appendingPathComponent("X25ProUsage", isDirectory: true)
+        if !fm.fileExists(atPath: folder.path), fm.fileExists(atPath: legacyFolder.path) {
+            try? fm.copyItem(at: legacyFolder, to: folder)
+        }
         self.folder = folder
         self.configURL = folder.appendingPathComponent("config.json")
         self.dataURL = folder.appendingPathComponent("usage.json")

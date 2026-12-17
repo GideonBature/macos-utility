@@ -49,7 +49,7 @@ struct MenuBarContent: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("X25 PRO Usage").font(.headline)
+                Text("ZLT Router Usage").font(.headline)
                 Spacer()
                 StateBadge()
             }
@@ -136,7 +136,7 @@ struct MenuBarContent: View {
 
             Divider()
 
-            Button("Quit X25 Pro Usage") { NSApp.terminate(nil) }
+            Button("Quit ZLT Router Usage") { NSApp.terminate(nil) }
                 .font(.callout)
         }
         .padding(14)
@@ -174,7 +174,7 @@ struct DashboardView: View {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("X25 PRO Usage").font(.largeTitle.bold())
+                        Text("ZLT Router Usage").font(.largeTitle.bold())
                         Text("Router-wide internet data usage across all connected devices")
                             .foregroundStyle(.secondary)
                     }
@@ -318,7 +318,7 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("X25 PRO Usage Settings").font(.title2.bold())
+            Text("ZLT Router Usage Settings").font(.title2.bold())
             Form {
                 TextField("Router URL", text: $baseURL)
                 TextField("Web username", text: $username)
@@ -345,7 +345,7 @@ struct SettingsView: View {
             }
             .formStyle(.grouped)
 
-            Text("The app logs in through the router's normal web API (cmd 232 → 100) and reads the router-wide monthly counter (cmd 337 by default). Credentials are stored only on this Mac at ~/Library/Application Support/X25ProUsage/config.json (file mode 600).")
+            Text("The app logs in through the router's normal web API (cmd 232 → 100) and reads the router-wide monthly counter (cmd 337 by default). Credentials are stored only on this Mac at ~/Library/Application Support/ZLTRouterUsage/config.json (file mode 600).")
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 

@@ -1,4 +1,4 @@
-# X25 PRO Usage — native macOS menu-bar router data-usage tracker
+# ZLT Router Usage — native macOS menu-bar router data-usage tracker
 
 ![App icon](Resources/AppIcon.png)
 
@@ -44,9 +44,9 @@ meantime is credited to the day the next sample is taken.
 
 ## Download & install
 
-1. Get [`dist/X25ProUsage-1.0.zip`](dist/X25ProUsage-1.0.zip) (or the GitHub
+1. Get [`dist/ZLTRouterUsage-1.0.zip`](dist/ZLTRouterUsage-1.0.zip) (or the GitHub
    Releases asset) and unzip it.
-2. Move **X25ProUsage.app** to `Applications`.
+2. Move **ZLTRouterUsage.app** to `Applications`.
 3. First launch: right-click the app → **Open** (it is ad-hoc signed, not
    notarized by Apple).
 4. The menu bar shows the current monthly total (e.g. `362.8 GB`); click it for
@@ -55,16 +55,16 @@ meantime is credited to the day the next sample is taken.
 ## Build / run
 
 ```sh
-cd x25pro-usage
+cd zlt-router-usage
 ./build_app.sh
-open build/X25ProUsage.app
+open build/ZLTRouterUsage.app
 ```
 
 Requires macOS 13+ and the Swift toolchain. The build script uses
 `/Applications/Xcode.app` when present (needed for the SwiftUI macro plugin),
 otherwise the active Command Line Tools installation.
 
-The developer's test copy lives at `~/Applications/X25ProUsage.app`. To start
+The developer's test copy lives at `~/Applications/ZLTRouterUsage.app`. To start
 at login, add the app in System Settings → General → Login Items & Extensions.
 
 ## Settings
@@ -72,9 +72,9 @@ at login, add the app in System Settings → General → Login Items & Extension
 Defaults: URL `http://192.168.1.1`, username `admin`, password `admin`,
 refresh every 60 seconds. Change them via the **Settings…** button.
 
-- Config: `~/Library/Application Support/X25ProUsage/config.json` (mode 600)
-- History: `~/Library/Application Support/X25ProUsage/usage.json`
-- Diagnostics: `~/Library/Application Support/X25ProUsage/debug.log`
+- Config: `~/Library/Application Support/ZLTRouterUsage/config.json` (mode 600)
+- History: `~/Library/Application Support/ZLTRouterUsage/usage.json`
+- Diagnostics: `~/Library/Application Support/ZLTRouterUsage/debug.log`
 
 The app uses the router's normal web login flow (API `232` → `100` → `233`)
 and sends `cmd 337` for usage. It does **not** need root/telnet and does not
@@ -110,21 +110,21 @@ This is why a simple app-side login is used instead of a new router daemon.
 ## Files
 
 ```
-x25pro-usage/
+zlt-router-usage/
 ├── Sources/Models.swift         data types + formatting
 ├── Sources/RouterClient.swift   login + cmd 337 parsing
 ├── Sources/UsageStore.swift     polling, session state, daily deltas, JSON store
 ├── Sources/Views.swift          menu-bar, dashboard, settings UI
-├── Sources/X25ProUsageApp.swift scene + AppDelegate
+├── Sources/ZLTRouterUsageApp.swift scene + AppDelegate
 ├── Tools/once.swift             CLI smoke test: login/read/logout once
 ├── Info.plist
 ├── build_app.sh
-├── build/X25ProUsage.app        signed (ad-hoc) bundle (after build)
+├── build/ZLTRouterUsage.app        signed (ad-hoc) bundle (after build)
 ├── build/x25usage-once          CLI smoke-test binary (after build)
 ├── Resources/AppIcon.png/.icns   new usage-meter app icon
 ├── Resources/AppIcon.iconset/
 ├── Resources/make_icon.swift     CoreGraphics icon generator
-├── dist/X25ProUsage-1.0.zip     downloadable app bundle
+├── dist/ZLTRouterUsage-1.0.zip     downloadable app bundle
 └── screenshots/
 ```
 
@@ -138,5 +138,5 @@ x25pro-usage/
   (`TRAFFIC_INTERFACE_LIST` gives `LIMITED_ACCESS`; `TRAFFIC_DAY_STAT` rejects
   parameters), which is why the app builds its own daily history.
 - Changing refresh interval below 10 s is clamped.
-- Uninstall: quit the app, delete `~/Applications/X25ProUsage.app` and
-  `~/Library/Application Support/X25ProUsage/`.
+- Uninstall: quit the app, delete `~/Applications/ZLTRouterUsage.app` and
+  `~/Library/Application Support/ZLTRouterUsage/`.

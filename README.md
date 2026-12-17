@@ -6,7 +6,7 @@ Two small, native macOS menu-bar utilities. Both are native Swift apps for
 | Utility | What it does | Scope |
 |---|---|---|
 | [Network Speed](network-speed/) | live download/upload throughput for this Mac | **any Mac** — inter­face-agnostic `sysctl` counters |
-| [X25 PRO Usage](x25pro-usage/) | router-wide monthly data usage for a ZLT X25 PRO | **ZLT X25 PRO** API (configurable adapter for similar ZLT models) |
+| [ZLT Router Usage](zlt-router-usage/) | router-wide monthly data usage for a ZLT X25 PRO | **ZLT X25 PRO** API (configurable adapter for similar ZLT models) |
 
 ## Download & install
 
@@ -15,7 +15,7 @@ Each app ships as a ZIP in its own folder:
 ```sh
 # from this repository's root
 unzip network-speed/dist/NetworkSpeed-1.0.zip -d ~/Downloads
-unzip x25pro-usage/dist/X25ProUsage-1.0.zip -d ~/Downloads
+unzip zlt-router-usage/dist/ZLTRouterUsage-1.0.zip -d ~/Downloads
 # move the .app files to /Applications
 ```
 
@@ -27,7 +27,7 @@ macOS may say the app can't be opened: right-click the app → **Open** → **Op
 Only download them from this repository.
 
 - **Network Speed** runs locally and makes no network connections of its own.
-- **X25 PRO Usage** must be configured with your own router URL and web login;
+- **ZLT Router Usage** must be configured with your own router URL and web login;
   it never ships with nor needs your credentials.
 
 ## Repository layout
@@ -42,7 +42,7 @@ macos-utility/
 │   ├── build.sh
 │   ├── dist/NetworkSpeed-1.0.zip
 │   └── network-speed-*.webp    # screenshots
-└── x25pro-usage/
+└── zlt-router-usage/
     ├── README.md
     ├── Sources/                 # SwiftUI app, router client, store/views
     ├── Tools/once.swift         # CLI smoke test
@@ -50,7 +50,7 @@ macos-utility/
     ├── screenshots/
     ├── Info.plist
     ├── build_app.sh
-    └── dist/X25ProUsage-1.0.zip
+    └── dist/ZLTRouterUsage-1.0.zip
 ```
 
 ## Build from source
@@ -60,7 +60,7 @@ macro plugin; the build scripts prefer `/Applications/Xcode.app`).
 
 ```sh
 cd network-speed && ./build.sh && cd ..
-cd x25pro-usage && ./build_app.sh && cd ..
+cd zlt-router-usage && ./build_app.sh && cd ..
 ```
 
 ## License
