@@ -1,2 +1,2 @@
-ad05a1bd4cb40d8d79ba07254e1e89dfe303c4f0d081a9d8477a742fb966b7e1  network-speed/dist/NetworkSpeed-1.0.zip
+56f5f3b8552615d89318dbfcf86293c4c8df8828dbbff184b71cf7aec7fbe6ee  network-speed/dist/NetworkSpeed-1.0.zip
 c9ee89d8b3f052811ced1f0c7b6a0f23919b88ba726231a61f08f78adc1035d5  zlt-router-usage/dist/ZLTRouterUsage-1.0.zip
