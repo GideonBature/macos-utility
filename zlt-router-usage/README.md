@@ -110,6 +110,9 @@ This is why a simple app-side login is used instead of a new router daemon.
 
 ## Files
 
+See [PERFORMANCE.md](PERFORMANCE.md) for measured CPU/memory/energy/network impact.
+
+
 ```
 zlt-router-usage/
 ├── Sources/Models.swift         data types + formatting
