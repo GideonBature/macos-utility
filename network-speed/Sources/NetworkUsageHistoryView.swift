@@ -36,9 +36,11 @@ struct NetworkUsageHistoryView: View {
                                 Text("7 days").tag(7)
                                 Text("30 days").tag(30)
                                 Text("90 days").tag(90)
+                                Text("180 days").tag(180)
+                                Text("365 days").tag(365)
                             }
                             .pickerStyle(.segmented)
-                            .frame(width: 240)
+                            .frame(width: 420)
                             .labelsHidden()
                         }
 

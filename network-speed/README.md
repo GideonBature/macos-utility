@@ -46,7 +46,7 @@ python3 scripts/make_icon.py
 Open the menu → **Usage History…** to see:
 
 - **Today / This week / This month / This year** cards
-- a 7 / 30 / 90-day daily traffic chart
+- a 7 / 30 / 90 / 180 / 365-day daily traffic chart
 - how many days are tracked and the total tracked data
 
 The menu itself now also shows **Today: …** and **This month: …**.
