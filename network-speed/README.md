@@ -1,8 +1,11 @@
 # Network Speed
 
-A small native macOS menu-bar meter for live network throughput.
+A small native macOS menu-bar meter for live network throughput — now with a
+persistent **Usage History** (Today / This week / This month / This year).
 
 ![Network Speed's speedometer icon and a combined 6.2 MB/s reading in the menu bar](network-speed-preview.webp)
+
+![Network Speed — Usage History window](usage-history-preview.png)
 
 ## Download & install
 
@@ -38,6 +41,26 @@ To regenerate the artwork (requires Pillow and numpy):
 python3 scripts/make_icon.py
 ```
 
+## Usage History
+
+Open the menu → **Usage History…** to see:
+
+- **Today / This week / This month / This year** cards
+- a 7 / 30 / 90-day daily traffic chart
+- how many days are tracked and the total tracked data
+
+The menu itself now also shows **Today: …** and **This month: …**.
+
+Recorded from the same per-interval byte deltas Network Speed already computes;
+stored locally at `~/Library/Application Support/NetworkSpeed/usage-history.json`.
+All non-loopback physical interfaces are included (the same set as the live
+meter). The bytes count is decimal (1 KB = 1,000 bytes), matching Network Speed.
+
+Limits: history starts at the first sample, only runs while Network Speed is
+running (enable **Launch at Login** to make that automatic), and interface
+counters reset on reboot (the recorder already handles per-interval counter
+wraps). It is this Mac's usage, not the router's total.
+
 ## How it measures
 
 - Reads the kernel network-interface counters with `sysctl(NET_RT_IFLIST2)` once per second and converts the difference into bytes per second.
@@ -52,6 +75,8 @@ python3 scripts/make_icon.py
 | Item | What it does |
 | --- | --- |
 | Download / Upload / Total | Current readings; also shows the primary interface (for example, `en0`) |
+| Today / This month | Tracker totals from the local Usage History |
+| Usage History… | Open the Today / Week / Month / Year window and chart |
 | Menu Bar Display | Choose **Combined Total (↓ + ↑)** (default), **Separate Speeds (↓ and ↑)**, or **Download Only (↓)** |
 | Use Bits per Second (Mbps) | Switch the readout and details from KB/s / MB/s to Kbps / Mbps / Gbps |
 | Update Every | Refresh interval: 1, 2, or 5 seconds (default: 1 second) |
@@ -118,6 +143,7 @@ formatted=3.3 MB/s | 6.2 KB/s
 2. Choose **Quit Network Speed**.
 3. Delete `~/Applications/Network Speed.app`.
 
-The app makes no network connections of its own and stores only its three menu
+The app makes no network connections of its own. It stores its three menu
 preferences (`displayMode`, `useBits`, `refreshInterval`) in standard macOS
-UserDefaults.
+UserDefaults and the local daily usage history in
+`~/Library/Application Support/NetworkSpeed/usage-history.json`.

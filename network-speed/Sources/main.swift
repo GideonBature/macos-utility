@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import Darwin
 import ServiceManagement
 import SystemConfiguration
@@ -14,6 +15,9 @@ struct SpeedReading {
     let downloadBytesPerSecond: Double
     let uploadBytesPerSecond: Double
     let matchedInterfaces: [String]
+    /// Exact byte deltas accumulated since the previous sample (used for history).
+    let receivedBytes: Double
+    let sentBytes: Double
 }
 
 /// Reads the kernel's per-interface byte counters and turns two snapshots into
@@ -53,6 +57,8 @@ final class NetworkSpeedMonitor {
 
         var download = 0.0
         var upload = 0.0
+        var receivedBytes = 0.0
+        var sentBytes = 0.0
 
         for (name, counter) in current {
             guard let old = before[name] else { continue }
@@ -67,12 +73,16 @@ final class NetworkSpeedMonitor {
 
             download += Double(rx) / elapsed
             upload += Double(tx) / elapsed
+            receivedBytes += Double(rx)
+            sentBytes += Double(tx)
         }
 
         return SpeedReading(
             downloadBytesPerSecond: download,
             uploadBytesPerSecond: upload,
-            matchedInterfaces: current.keys.sorted()
+            matchedInterfaces: current.keys.sorted(),
+            receivedBytes: receivedBytes,
+            sentBytes: sentBytes
         )
     }
 
@@ -166,6 +176,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private let defaults = UserDefaults.standard
     private let monitor = NetworkSpeedMonitor()
+    private let usageHistory = NetworkUsageHistory()
+    private var historyWindow: NSWindow?
     private let statusFont = NSFont.monospacedDigitSystemFont(
         ofSize: NSFont.menuBarFont(ofSize: 0).pointSize,
         weight: .regular
@@ -186,6 +198,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var intervalItems: [NSMenuItem] = []
     private var loginItem: NSMenuItem!
     private var approveLoginItem: NSMenuItem?
+    private var historyTodayItem: NSMenuItem!
+    private var historyMonthItem: NSMenuItem!
 
     private let intervalChoices: [Double] = [1, 2, 5]
 
@@ -239,6 +253,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        usageHistory.flush()
         timer?.invalidate()
         NSWorkspace.shared.notificationCenter.removeObserver(self)
     }
@@ -276,6 +291,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func tick() {
         guard let reading = monitor.sample() else { return }
         latest = reading
+        usageHistory.add(receivedBytes: reading.receivedBytes, sentBytes: reading.sentBytes)
         renderStatusTitle()
         if isMenuOpen { refreshMenuState() }
     }
@@ -400,6 +416,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
+        historyTodayItem = NSMenuItem(title: "Today: …", action: nil, keyEquivalent: "")
+        historyTodayItem.isEnabled = true
+        menu.addItem(historyTodayItem)
+
+        historyMonthItem = NSMenuItem(title: "This month: …", action: nil, keyEquivalent: "")
+        historyMonthItem.isEnabled = true
+        menu.addItem(historyMonthItem)
+
+        let historyOpenItem = NSMenuItem(
+            title: "Usage History…",
+            action: #selector(showUsageHistory),
+            keyEquivalent: ""
+        )
+        historyOpenItem.target = self
+        menu.addItem(historyOpenItem)
+
+        menu.addItem(.separator())
+
         let displayRoot = NSMenuItem(title: "Menu Bar Display", action: nil, keyEquivalent: "")
         let displayMenu = NSMenu(title: "Menu Bar Display")
         let displayChoices: [(DisplayMode, String)] = [
@@ -498,6 +532,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         interfaceItem.title = "Primary Interface: \(primaryInterfaceName() ?? "—")"
+        historyTodayItem.title = "Today: \(networkBytesString(usageHistory.todayBytes))"
+        historyMonthItem.title = "This month: \(networkBytesString(usageHistory.thisMonthBytes))"
 
         for (mode, item) in displayModeItems {
             item.state = mode == displayMode ? .on : .off
@@ -562,6 +598,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func openLoginItemsSettings() {
         SMAppService.openSystemSettingsLoginItems()
+    }
+
+    @objc private func showUsageHistory() {
+        if let window = historyWindow {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+
+        let view = NetworkUsageHistoryView(history: usageHistory)
+        let hosting = NSHostingView(rootView: view)
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 820, height: 620),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "Network Speed — Usage History"
+        window.contentView = hosting
+        window.minSize = NSSize(width: 760, height: 560)
+        window.isReleasedWhenClosed = false
+        window.center()
+        window.setFrameAutosaveName("NetworkSpeedUsageHistory")
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        historyWindow = window
     }
 
     @objc private func systemDidWake() {

@@ -5,7 +5,7 @@ Two small, native macOS menu-bar utilities. Both are native Swift apps for
 
 | Utility | What it does | Scope |
 |---|---|---|
-| [Network Speed](network-speed/) | live download/upload throughput for this Mac | **any Mac** — inter­face-agnostic `sysctl` counters |
+| [Network Speed](network-speed/) | live download/upload throughput + local Daily/Weekly/Monthly/Yearly usage history | **any Mac** — interface-agnostic `sysctl` counters |
 | [ZLT Router Usage](zlt-router-usage/) | router-wide monthly data usage for a ZLT X25 PRO | **ZLT X25 PRO** API (configurable adapter for similar ZLT models) |
 
 ## Download & install

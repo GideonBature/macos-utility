@@ -23,7 +23,10 @@ xcrun swiftc \
   -sdk "$SDK" \
   -target "${ARCH}-apple-macos13.0" \
   -module-cache-path "$ROOT/.build/module-cache" \
+  -framework SwiftUI -framework Charts \
   "$ROOT/Sources/main.swift" \
+  "$ROOT/Sources/NetworkUsageHistory.swift" \
+  "$ROOT/Sources/NetworkUsageHistoryView.swift" \
   -o "$APP/Contents/MacOS/NetworkSpeed"
 
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
