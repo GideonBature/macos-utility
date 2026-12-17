@@ -41,9 +41,10 @@ Only download it from this repository.
 macos-utility/
 └── network-speed/
     ├── README.md
-    ├── Sources/main.swift
-    ├── NetworkUsageHistory.swift
-    ├── NetworkUsageHistoryView.swift
+    ├── Sources/
+    │   ├── main.swift
+    │   ├── NetworkUsageHistory.swift
+    │   └── NetworkUsageHistoryView.swift
     ├── Resources/              # icon + Info.plist
     ├── scripts/make_icon.py
     ├── build.sh
