@@ -21,6 +21,7 @@ final class UsageStore: ObservableObject {
     @Published private(set) var lastAttempt: Date?
     @Published private(set) var lastErrorMessage: String?
     @Published private(set) var loginCount: Int = 0
+    @Published private(set) var identity: RouterIdentity?
 
     let folder: URL
     private let configURL: URL
@@ -197,26 +198,29 @@ final class UsageStore: ObservableObject {
         diag("refresh: state=connecting session=\(session == nil ? "none" : "have")")
         lastErrorMessage = nil
         let client = RouterClient(config: config)
-        NSLog("X25Usage: refresh start, server %@", config.baseURL)
+        NSLog("ZLTRouterUsage: refresh start, server %@", config.baseURL)
         do {
             var current = session
             if current == nil {
-                current = try await client.login()
-                session = current
+                let fresh = try await client.login()
+                current = fresh
+                session = fresh
                 loginCount += 1
                 diag("login success")
+                identity = await client.fetchIdentity(session: fresh)
+                diag("identity: \(identity?.model ?? "?") @ \(identity?.host ?? "?")")
             }
             guard let current = current else {
                 throw RouterClientError.authRequired
             }
             let r = try await client.fetchUsage(session: current)
             diag(String(format: "fetched totalMB=%.2f upMB=%.2f downMB=%.2f", r.totalMB, r.upMB, r.downMB))
-            NSLog("X25Usage: fetched totalMB=%.2f upMB=%.2f downMB=%.2f", r.totalMB, r.upMB, r.downMB)
+            NSLog("ZLTRouterUsage: fetched totalMB=%.2f upMB=%.2f downMB=%.2f", r.totalMB, r.upMB, r.downMB)
             apply(r)
             state = .connected
         } catch let error as RouterClientError {
             diag("RouterClientError: \(error.localizedDescription)")
-            NSLog("X25Usage: RouterClientError %@", String(describing: error))
+            NSLog("ZLTRouterUsage: RouterClientError %@", String(describing: error))
             if case .authRequired = error {
                 session = nil
                 state = .authRequired
@@ -311,6 +315,14 @@ final class UsageStore: ObservableObject {
                                   totalMB: stored.days[key]?.totalMB ?? 0))
         }
         return out
+    }
+
+    var routerHostText: String {
+        if let host = URL(string: config.baseURL)?.host { return host }
+        return config.baseURL
+            .replacingOccurrences(of: "http://", with: "")
+            .replacingOccurrences(of: "https://", with: "")
+            .split(separator: "/").first.map(String.init) ?? config.baseURL
     }
 
     var firstTrackedText: String {

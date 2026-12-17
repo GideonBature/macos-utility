@@ -29,6 +29,7 @@ today / this-week / this-year totals.
 
 ## What it shows
 
+- **Connected router** — model, IP address, firmware, config version, mobile operator and network type (read via `cmd 43` + `cmd 401`).
 - **This month** — the router's own billing-cycle total (`cmd 337`,
   `mon_download_flow`), upload/download split, billing-cycle start day
   and optional quota %.

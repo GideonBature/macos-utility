@@ -156,6 +156,32 @@ struct RouterClient {
                             billingStartDay: startDay)
     }
 
+    private static func hostFromBaseURL(_ base: String) -> String {
+        var s = base.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !s.contains("://") { s = "http://" + s }
+        return URL(string: s)?.host ?? s
+    }
+
+    /// Reads the router's own identity and the current mobile-network state.
+    /// Best-effort: returns what it can, never throws.
+    func fetchIdentity(session: RouterSession) async -> RouterIdentity {
+        var id = RouterIdentity(host: Self.hostFromBaseURL(config.baseURL))
+        if let r = try? await call([
+            "cmd": 43, "method": "GET", "sessionId": session.sessionId, "language": "en"
+        ]), (r["success"] as? Bool) == true {
+            id.model = (r["board_type"] as? String) ?? id.model
+            id.firmware = (r["real_fwversion"] as? String) ?? id.firmware
+            id.configVersion = (r["config_version"] as? String) ?? id.configVersion
+        }
+        if let r = try? await call([
+            "cmd": 401, "method": "GET", "sessionId": session.sessionId, "language": "en"
+        ]), (r["success"] as? Bool) == true {
+            id.operatorName = (r["network_operator"] as? String) ?? id.operatorName
+            id.networkType = (r["network_type_str"] as? String) ?? id.networkType
+        }
+        return id
+    }
+
     func logout(session: RouterSession) async {
         _ = try? await call([
             "cmd": 101, "method": "POST", "sessionId": session.sessionId,

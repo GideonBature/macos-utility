@@ -50,6 +50,15 @@ struct RouterConfig: Codable, Equatable {
     }
 }
 
+struct RouterIdentity: Codable, Equatable {
+    var host: String
+    var model: String?
+    var firmware: String?
+    var configVersion: String?
+    var operatorName: String?
+    var networkType: String?
+}
+
 struct UsageReading: Codable, Equatable {
     var time: Date
     var totalMB: Double

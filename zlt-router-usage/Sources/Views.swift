@@ -42,6 +42,41 @@ struct MiniStat: View {
     }
 }
 
+struct ConnectedRouterView: View {
+    @EnvironmentObject var store: UsageStore
+    var large: Bool = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 5) {
+                Image(systemName: "network")
+                    .foregroundStyle(.secondary)
+                Text("Connected router: \(store.identity?.model ?? "ZLT Router") · \(store.routerHostText)")
+                    .font(large ? .callout.weight(.semibold) : .caption.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            if large {
+                let bits: [String] = [
+                    store.identity?.firmware.map { "Firmware \($0)" },
+                    store.identity?.configVersion.map { "Config \($0)" },
+                    store.identity?.operatorName.map { op in
+                        store.identity?.networkType.map { "\(op) · \($0)" } ?? op
+                    }
+                ].compactMap { $0 }
+                if !bits.isEmpty {
+                    Text(bits.joined(separator: "  ·  "))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            } else if let fw = store.identity?.firmware {
+                Text("Firmware \(fw)" + (store.identity?.networkType.map { " · \($0)" } ?? ""))
+                    .font(.caption2).foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+        }
+    }
+}
+
 struct MenuBarContent: View {
     @EnvironmentObject var store: UsageStore
     @Environment(\.openWindow) private var openWindow
@@ -53,6 +88,7 @@ struct MenuBarContent: View {
                 Spacer()
                 StateBadge()
             }
+            ConnectedRouterView()
 
             if let r = store.reading {
                 VStack(alignment: .leading, spacing: 2) {
@@ -181,6 +217,7 @@ struct DashboardView: View {
                     Spacer()
                     StateBadge()
                 }
+                ConnectedRouterView(large: true)
 
                 HStack(spacing: 12) {
                     MetricCard(title: "This month",
