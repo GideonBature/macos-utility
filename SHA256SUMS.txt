@@ -1,4 +1,4 @@
-# Android Emulator v1.2.0 release asset (download from GitHub Releases)
+# Android Emulator v1.2.0: join the seven GitHub Release parts, then verify:
 4256002b554ae65e50a6d418635e8aff2db362bf727f6f6dc342a0f3eae33cbb  AndroidEmulator-1.2.0-macOS-arm64.tar.xz
 
 # Network Speed v1.0.0

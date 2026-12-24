@@ -10,15 +10,26 @@ virtual device's data between launches.
 
 ## Download & install
 
-1. Download `AndroidEmulator-1.2.0-macOS-arm64.tar.xz` from the
-   [Android Emulator v1.2.0 release](https://github.com/GideonBature/macos-utility/releases/tag/android-emulator-v1.2.0).
-2. Extract it (`tar -xJf AndroidEmulator-1.2.0-macOS-arm64.tar.xz` in Terminal,
-   or a Finder archive tool) and drag **Android Emulator.app** to `/Applications`.
-3. Open Android Emulator. On first launch, click **Allow** when macOS asks for
+1. Download all seven files named
+   `AndroidEmulator-1.2.0-macOS-arm64.tar.xz.part-01` through `.part-07` from
+   the [Android Emulator v1.2.0 release](https://github.com/GideonBature/macos-utility/releases/tag/android-emulator-v1.2.0).
+   They are 300 MB pieces of one compressed archive, split for reliable upload
+   to GitHub Releases.
+2. Put them in one folder, reassemble and extract (Terminal):
+
+   ```sh
+   cat AndroidEmulator-1.2.0-macOS-arm64.tar.xz.part-* > AndroidEmulator-1.2.0-macOS-arm64.tar.xz
+   shasum -a 256 AndroidEmulator-1.2.0-macOS-arm64.tar.xz
+   tar -xJf AndroidEmulator-1.2.0-macOS-arm64.tar.xz
+   ```
+
+   The SHA-256 should be
+   `4256002b554ae65e50a6d418635e8aff2db362bf727f6f6dc342a0f3eae33cbb`.
+3. Drag **Android Emulator.app** to `/Applications`.
+4. Open Android Emulator. On first launch, click **Allow** when macOS asks for
    camera access.
 
-Archive SHA-256: `4256002b554ae65e50a6d418635e8aff2db362bf727f6f6dc342a0f3eae33cbb`
-(also in the repository's [`SHA256SUMS.txt`](../SHA256SUMS.txt)).
+The SHA-256 is also in the repository's [`SHA256SUMS.txt`](../SHA256SUMS.txt).
 
 The app is **ad-hoc signed** (not notarized by Apple). If macOS blocks a
 downloaded copy: right-click the app → **Open** → **Open**. Only download it
