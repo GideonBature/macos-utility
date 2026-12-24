@@ -8,11 +8,11 @@ Self-contained Apple-silicon app for the Google Android Emulator. It opens a fre
 
 <img src="android-emulator/previews/icon.png" width="112" alt="Android Emulator app icon">
 
-[Download the Android Emulator v1.2.0 release](https://github.com/GideonBature/macos-utility/releases/tag/android-emulator-v1.2.0) · [Full README](android-emulator/README.md)
+[Download the Android Emulator v1.2.1 release](https://github.com/GideonBature/macos-utility/releases/tag/android-emulator-v1.2.1) · [Full README](android-emulator/README.md)
 
 - Includes Android Emulator 37.3.10.0, the Android 17 Google Play arm64 system image, and adb 37.0.3
 - Built-in **MacBook Pro Camera** support with a macOS camera permission prompt
-- Host GPU by default; 8 vCPUs / 6 GB RAM on capable Macs; Quick Boot snapshots
+- Google sign-in fixed: automatic Apple GPU + ANGLE; 8 vCPUs / 6 GB RAM on capable Macs; Quick Boot snapshots
 - New emerald-glass app icon; name and app bundle are **Android Emulator**
 - Ad-hoc signed, macOS 13+, Apple silicon. First launch: right-click → **Open** if macOS warns.
 

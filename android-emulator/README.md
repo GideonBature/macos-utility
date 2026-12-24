@@ -11,20 +11,20 @@ virtual device's data between launches.
 ## Download & install
 
 1. Download all seven files named
-   `AndroidEmulator-1.2.0-macOS-arm64.tar.xz.part-01` through `.part-07` from
-   the [Android Emulator v1.2.0 release](https://github.com/GideonBature/macos-utility/releases/tag/android-emulator-v1.2.0).
-   They are 300 MB pieces of one compressed archive, split for reliable upload
-   to GitHub Releases.
+   `AndroidEmulator-1.2.1-macOS-arm64.tar.xz.part-01` through `.part-07` from
+   the [Android Emulator v1.2.1 release](https://github.com/GideonBature/macos-utility/releases/tag/android-emulator-v1.2.1).
+   They are pieces of one compressed archive, split for reliable upload to
+   GitHub Releases.
 2. Put them in one folder, reassemble and extract (Terminal):
 
    ```sh
-   cat AndroidEmulator-1.2.0-macOS-arm64.tar.xz.part-* > AndroidEmulator-1.2.0-macOS-arm64.tar.xz
-   shasum -a 256 AndroidEmulator-1.2.0-macOS-arm64.tar.xz
-   tar -xJf AndroidEmulator-1.2.0-macOS-arm64.tar.xz
+   cat AndroidEmulator-1.2.1-macOS-arm64.tar.xz.part-* > AndroidEmulator-1.2.1-macOS-arm64.tar.xz
+   shasum -a 256 AndroidEmulator-1.2.1-macOS-arm64.tar.xz
+   tar -xJf AndroidEmulator-1.2.1-macOS-arm64.tar.xz
    ```
 
    The SHA-256 should be
-   `4256002b554ae65e50a6d418635e8aff2db362bf727f6f6dc342a0f3eae33cbb`.
+   `244026be5b6c5618798e14d37db7adebde0beb6e6f7c77f6781628873cc3d2e7`.
 3. Drag **Android Emulator.app** to `/Applications`.
 4. Open Android Emulator. On first launch, click **Allow** when macOS asks for
    camera access.
@@ -59,28 +59,31 @@ camera; there is no separate front-facing camera. The launcher asks macOS for
 camera permission on a new install and refuses to start with the wrong camera
 if no built-in camera is available.
 
-## Performance
+## Performance and compatibility
 
-v1.2.0 focuses on the path that actually changed the numbers on this Mac
-(12-core M4 Pro, 24 GB, macOS 27.3.1):
+The GPU renderer is deliberately left on **`auto`** in v1.2.1. On this macOS
+27.3.1 / Android 17 combination, forcing `-gpu host` exposed only GLES 3.0 to
+Android. Chromium WebView needs GLES 3.1 and aborted with `EGL_BAD_CONFIG: no ES
+3.1 support`, which made Play Store sign-in bounce back to the sign-in screen.
+`auto` uses Apple's host Vulkan with ANGLE for GLES 3.1, and the fixed app
+reached Google's real account sign-in page.
 
-| Setting | Result in the small controlled test |
-| --- | --- |
-| Default ANGLE GLES path (4 vCPU / 4 GB) | 34.14 s and 34.20 s cold boot |
-| Forced native host GPU (`-gpu host`, same resources) | 19.41 s and 19.82 s cold boot |
-| Settings launch, host GPU, 4 vCPU / 4 GB | median 0.93 s across six launches |
-| Settings launch, host GPU, 8 vCPU / 6 GB | median 0.53 s across six launches |
-| 720 × 1600 display test | no boot improvement, so the crisp 1080 × 2400 display was kept |
+The rest of the tuning stays:
 
-The launcher therefore always passes `-gpu host`, `-cores`, and `-memory`. It
-selects **8 vCPUs + 6,144 MB** on Macs with at least 8 cores and 16 GB RAM;
-smaller Macs use **4 vCPUs + 4,096 MB** (or 3,072 MB below 8 GB). It also adds
-`-no-metrics`, keeps `-no-boot-anim`, and retains Quick Boot snapshots. The
-settings are written into the standalone AVD's `config.ini` as well.
+- **8 vCPUs + 6,144 MB RAM** on Macs with at least 8 cores and 16 GB RAM;
+  smaller Macs use 4 vCPUs + 4,096 MB (3,072 MB below 8 GB).
+- `-no-metrics`, `-no-boot-anim`, a crisp 1080 × 2400 display, and Quick Boot
+  snapshots.
+- In a small test on the 12-core M4 Pro / 24 GB Mac, Android Settings launch
+  median improved from **1.78 s** at 4 vCPU/4 GB to **1.43 s** at 8 vCPU/6 GB
+  with the compatible `auto` renderer. A 720 × 1600 test gave no boot
+  improvement, so 1080 × 2400 was kept.
+- Fresh cold boot is roughly **34–37 s** with the automatic renderer; later
+  Quick Boot resumes are much faster. The faster host-GPU boot number from the
+  withdrawn v1.2.0 experiment is not used because that renderer broke sign-in.
 
-The final app logged an **18.3 s** first cold boot and a **6.6 s** snapshot
-resume on the test Mac. These are single-machine measurements, not a promise
-for every workload.
+The chosen CPU/RAM and `-gpu auto` arguments are passed at every launch and
+written into the standalone AVD's `config.ini`.
 
 ## Virtual phone data
 
@@ -103,7 +106,7 @@ To uninstall, drag Android Emulator to the Trash and remove that folder and
 
 ## Icon
 
-The v1.2.0 icon is an emerald glass tile, polished phone hardware, an
+The v1.2.1 icon is an emerald glass tile, polished phone hardware, an
 immersive screen, and a luminous Android bugdroid. Its 1024 px master is
 [`Resources/AppIcon.png`](Resources/AppIcon.png); the macOS icon set is
 [`Resources/AppIcon.icns`](Resources/AppIcon.icns).

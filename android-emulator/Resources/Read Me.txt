@@ -1,4 +1,4 @@
-Android Emulator — standalone macOS app (v1.2.0)
+Android Emulator — standalone macOS app (v1.2.1)
 =================================================
 
 INSTALL
@@ -28,13 +28,18 @@ Both slots point at the same built-in webcam. macOS allows it to be opened only
 once, so Android exposes one back-facing camera; there is no separate front
 camera.
 
-PERFORMANCE
------------
-This build requests the native host GPU, 8 vCPUs, and 6 GB RAM on Macs with at
-least 8 cores and 16 GB RAM (4 vCPUs and 4 GB on smaller Macs). Quick Boot,
-no-boot-animation, and no-metrics are enabled. On the test Mac a controlled
-cold boot fell from about 34 s to about 20 s; the final app logged an 18.3 s
-first cold boot and a 6.6 s snapshot resume.
+PERFORMANCE & SIGN-IN
+---------------------
+The GPU is on the automatic renderer (Apple host Vulkan + ANGLE for GLES 3.1)
+so Google sign-in works. v1.2.0 forced the host GPU for a faster boot, but that
+exposed only GLES 3.0 on this Mac and crashed Chromium's sign-in WebView; that
+setting was removed in v1.2.1.
+
+The rest of the tuning stays: 8 vCPUs and 6 GB RAM on Macs with at least 8
+cores and 16 GB RAM (4 vCPUs / 4 GB on smaller Macs), no-boot-animation,
+no-metrics, and Quick Boot snapshots. Fresh cold boot is about 34–37 s; later
+Quick Boot resumes are much faster. In a small test, Android Settings launch
+median improved from 1.78 s to 1.43 s at the 8 vCPU / 6 GB profile.
 
 WHAT IS INCLUDED
 ----------------

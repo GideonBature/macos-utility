@@ -171,7 +171,7 @@ func applyPerformanceConfig(at url: URL, profile: PerformanceProfile) throws {
     let values = [
         "hw.cpu.ncore": String(profile.cores),
         "hw.ramSize": String(profile.memoryMB),
-        "hw.gpu.mode": "host",
+        "hw.gpu.mode": "auto",
     ]
     for (key, value) in values {
         if let index = lines.firstIndex(where: { $0.hasPrefix("\(key)=") }) {
@@ -290,7 +290,7 @@ if logFD >= 0 {
     if logFD > STDERR_FILENO {
         close(logFD)
     }
-    let launchLog = "Android Emulator: camera=\(hostCamera.name) (\(webcamLabel)), CPU=\(performanceProfile.cores) vCPU, RAM=\(performanceProfile.memoryMB) MB, GPU=host\n"
+    let launchLog = "Android Emulator: camera=\(hostCamera.name) (\(webcamLabel)), CPU=\(performanceProfile.cores) vCPU, RAM=\(performanceProfile.memoryMB) MB, GPU=auto\n"
     _ = try? FileHandle.standardError.write(contentsOf: Data(launchLog.utf8))
 }
 let nullFD = open("/dev/null", O_RDONLY)
@@ -323,7 +323,7 @@ let arguments = [
     "-avd", avdName,
     "-cores", String(performanceProfile.cores),
     "-memory", String(performanceProfile.memoryMB),
-    "-gpu", "host",
+    "-gpu", "auto",
     "-no-metrics",
     "-camera-back", webcamLabel,
     "-camera-front", webcamLabel,
