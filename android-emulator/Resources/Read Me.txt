@@ -1,0 +1,87 @@
+Android Emulator — standalone macOS app (v1.2.0)
+=================================================
+
+INSTALL
+-------
+1. Open “Android Emulator.dmg”.
+2. Drag “Android Emulator.app” onto the Applications folder shortcut.
+3. Eject the disk image, then open Android Emulator from Applications,
+   Launchpad, or Spotlight.
+
+The first launch takes roughly 20–60 seconds and presents a fresh Android 17
+Google Play phone. Apps and settings on that phone persist between launches.
+A clean shutdown saves a Quick Boot snapshot, so later starts are much faster.
+
+CAMERA
+------
+The first launch asks for macOS camera permission. Click Allow.
+
+The launcher always uses this Mac’s built-in webcam — “MacBook Pro Camera” on
+the test Mac. It resolves the emulator’s current webcam label on every start
+and forces both camera slots to it, so Android Studio and AVD camera settings
+cannot override the choice.
+
+If you previously clicked Don’t Allow: open System Settings > Privacy &
+Security > Camera, switch Android Emulator on, and launch the app again.
+
+Both slots point at the same built-in webcam. macOS allows it to be opened only
+once, so Android exposes one back-facing camera; there is no separate front
+camera.
+
+PERFORMANCE
+-----------
+This build requests the native host GPU, 8 vCPUs, and 6 GB RAM on Macs with at
+least 8 cores and 16 GB RAM (4 vCPUs and 4 GB on smaller Macs). Quick Boot,
+no-boot-animation, and no-metrics are enabled. On the test Mac a controlled
+cold boot fell from about 34 s to about 20 s; the final app logged an 18.3 s
+first cold boot and a 6.6 s snapshot resume.
+
+WHAT IS INCLUDED
+----------------
+A self-contained app for Apple silicon Macs (macOS 13 or later): the Android
+Emulator 37.3.10.0 runtime, Android 17 (API 37) Google Play arm64-v8a system
+image, adb 37.0.3, the new emerald-glass app icon, and a native Swift launcher.
+Android Studio, Java, and a separate SDK are not needed to run it.
+
+Its virtual phone is deliberately FRESH and SEPARATE: the app does not copy,
+use, or modify an existing Android Studio AVD or its apps/data. It can run
+alongside an Android Studio emulator; it chooses the next free console port.
+
+WHERE THINGS LIVE
+-----------------
+Device data:
+  ~/Library/Application Support/Android Emulator/avd/
+  (AVD name: Android_Emulator)
+
+Log:
+  ~/Library/Logs/Android Emulator/emulator.log
+
+Bundled adb (optional):
+  /Applications/Android Emulator.app/Contents/Resources/sdk/platform-tools/adb
+
+Storage: the app is about 4 GB. After the first run and snapshot the phone
+data is about 7 GB, so allow around 12 GB free. The phone is configured with
+8 vCPUs and 6 GB RAM on a capable Mac, and a 1080 × 2400 display.
+
+RESET THE VIRTUAL PHONE TO FACTORY FRESH
+----------------------------------------
+Close the Android Emulator window first, then delete this folder and reopen
+the app. The clean phone is recreated automatically:
+
+  rm -rf "$HOME/Library/Application Support/Android Emulator"
+
+UNINSTALL
+---------
+Quit the emulator, drag Android Emulator to the Trash, and (to also remove the
+phone data and log) delete the two folders above.
+
+IMPORTANT NOTES
+---------------
+- The app is ad-hoc signed rather than notarized with an Apple Developer ID.
+  Normal opening from this local disk image works. If macOS shows a Gatekeeper
+  warning after copying it elsewhere, use Finder > right-click Android
+  Emulator > Open.
+- The app needs a built-in Mac camera. A Mac without a built-in camera shows a
+  clear error rather than starting with the wrong camera.
+- The emulator and system image are Google’s software; their license and notice
+  files are included in the app bundle. Android is a trademark of Google LLC.
